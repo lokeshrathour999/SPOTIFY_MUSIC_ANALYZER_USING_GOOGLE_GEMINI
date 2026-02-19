@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>{{ title }}</h1>
+        <h2> Music Profile Dashboard</h2>
+        <div class="dashboard">
+            <div class="metric">
+                <div class="value">{{ dashboard.total_tracks }}</div>
+                <div class="label">Total Tracks</div>
+            </div>
+            <div class="metric">
+                <div class="value">{{ dashboard.unique_artists }}</div>
+                <div class="label">Unique Artists</div>
+            </div>
+            <div class="metric">
+                <div class="value">{{ dashboard.unique_genres }}</div>
+                <div class="label">Unique Genres</div>
+            </div>
+            <div class="metric">
+                <div class="value">{{ dashboard.avg_popularity }}</div>
+                <div class="label">Avg Popularity</div>
+            </div>
+        </div>
+        
+        {% if image_data %}
+        <h2>📈 Genre Chart</h2>
+        <div class="chart-container">
+            <img src="data:image/png;base64,{{ image_data }}" alt="Top 10 Music Genres Chart">
+        </div>
+        {% endif %}
+        
+        <h2>🎧 AI-Powered Insights</h2>
+        <div class="analysis">
+            <pre>{{ analysis }}</pre>
+        </div>
+        
+        <div class="button-group">
+            <a href="{{ url_for('export_data', format='csv') }}" class="button">Export CSV</a>
+            <a href="{{ url_for('export_data', format='json') }}" class="button">Export JSON</a>
+            <a href="{{ url_for('home') }}" class="button">Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

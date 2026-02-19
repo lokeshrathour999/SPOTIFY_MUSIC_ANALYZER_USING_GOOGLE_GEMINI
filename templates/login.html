@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Music Analyzer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(30, 30, 46, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo {
+            margin-bottom: 20px;
+        }
+        
+        .logo svg {
+            width: 60px;
+            height: 60px;
+            fill: #1DB954;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #1DB954, #1ed760);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .button {
+            display: inline-block;
+            background: #1DB954;
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(29, 185, 84, 0.4);
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .button:hover {
+            background: #1ed760;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(29, 185, 84, 0.6);
+        }
+        
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .features {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .feature {
+            flex: 1;
+            min-width: 130px;
+            margin: 15px;
+            padding: 20px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #1DB954;
+        }
+        
+        .feature-text {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .disclaimer {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.5;
+        }
+        
+        .music-bar {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            height: 25px;
+        }
+        
+        .bar {
+            width: 5px;
+            height: 100%;
+            background-color: #1DB954;
+            margin: 0 2px;
+            border-radius: 3px;
+            animation: pulse 1.2s infinite ease-in-out;
+        }
+        
+        .bar:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+        
+        .bar:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+        
+        .bar:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+        
+        .bar:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scaleY(0.5);
+            }
+            50% {
+                transform: scaleY(1.2);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            p {
+                font-size: 1rem;
+            }
+            
+            .feature {
+                min-width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 0C4.48 0 0 4.48 0 10s4.48 10 10 10 10-4.48 10-10S15.52 0 10 0zm4.61 14.44a.62.62 0 0 1-.85.2c-2.35-1.43-5.3-1.76-8.8-.96a.62.62 0 0 1-.73-.38.62.62 0 0 1 .38-.73c3.8-.88 7.1-.5 9.7 1.1.3.18.4.55.2.85zm1.1-2.72a.78.78 0 0 1-1.07.25c-2.69-1.65-6.79-2.13-9.97-1.16a.78.78 0 0 1-.98-.5.78.78 0 0 1 .5-.98c3.6-1.1 8.14-.57 11.2 1.33.36.22.48.7.25 1.06zm.09-2.84C13.63 6.59 9.58 6.38 6.58 7.3a.93.93 0 0 1-1.16-.6.93.93 0 0 1 .6-1.16c3.5-1.07 8.1-.82 11.6 1.08.44.27.57.86.3 1.3-.27.44-.86.57-1.3.3z"/>
+            </svg>
+        </div>
+        
+        <h1>Spotify Music Analyzer</h1>
+        <p>Discover your music personality with AI-powered insights into your listening habits</p>
+        
+        <div class="music-bar">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <div class="feature-text">Track Analysis</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎵</div>
+                <div class="feature-text">Genre Breakdown</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🤖</div>
+                <div class="feature-text">AI Insights</div>
+            </div>
+        </div>
+        
+        <a href="{{ auth_url }}" class="button">Connect with Spotify</a>
+        
+        <div class="disclaimer">
+            <p>We only access your liked songs to generate your music profile. Your data is never stored.</p>
+        </div>
+    </div>
+</body>
+</html>
